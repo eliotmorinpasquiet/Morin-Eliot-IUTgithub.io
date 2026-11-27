@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="title desc">
+<title id="title">IUT Montpellier-Sète</title>
+<desc id="desc">Emblème ondulé bleu et vert au-dessus du sigle I.U.T. et de la mention Montpellier-Sète.</desc>
+<rect width="720" height="390" rx="24" fill="#ffffff"/>
+<path d="M82 158 C157 87 275 43 496 34 C423 61 357 94 290 130 C206 175 136 192 82 158 Z" fill="#bdcd00"/>
+<path d="M52 133 C111 190 184 202 264 173 C340 146 384 101 464 83 C524 70 578 83 633 111 C551 95 500 119 430 158 C345 205 270 229 190 216 C127 206 79 174 52 133 Z" fill="#0086c5"/>
+<text x="360" y="288" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="100" font-weight="400" letter-spacing="4" fill="#1a171b">I<tspan fill="#bdcd00">.</tspan>U<tspan fill="#0086c5">.</tspan>T</text>
+<text x="360" y="346" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" letter-spacing="4.5" fill="#1a171b">MONTPELLIER - SETE</text>
+</svg>

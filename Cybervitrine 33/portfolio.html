@@ -1,0 +1,237 @@
+<!DOCTYPE HTML>
+<html lang="fr">
+<head>
+    <title>Portfolio | Eliot</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Quelques projets et expériences d'Eliot, étudiant en BUT Techniques de commercialisation.">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
+    <style>
+        .portfolio-hero {
+            padding: 5em 1.5em 3.5em;
+            text-align: center;
+            background: linear-gradient(rgba(46,49,65,.82), rgba(46,49,65,.9)), url("images/bg.jpg") center 35% / cover;
+        }
+        .portfolio-hero .inner, .portfolio-content { width: min(1100px, calc(100% - 3em)); margin: 0 auto; }
+        .portfolio-hero h2 { margin-bottom: .5em; }
+        .portfolio-hero p { max-width: 650px; margin: 0 auto; font-size: .95em; }
+        .portfolio-content { padding: 3.5em 0 4em; }
+        .portfolio-section { margin: 3em 0 0; scroll-margin-top: 5em; }
+        .portfolio-section > .major {
+            margin-bottom: .8em;
+            padding-bottom: .35em;
+            border-bottom: 1px solid rgba(233,70,99,.35);
+        }
+        .portfolio-section .section-intro { color: rgba(255,255,255,.7); font-size: .88em; margin: 0 0 1.3em; }
+        .project-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2em; max-width: 900px; }
+        .project-card {
+            display: grid;
+            grid-template-columns: minmax(250px, 32%) minmax(0, 1fr);
+            overflow: hidden;
+            min-width: 0;
+            background: #353849;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 9px;
+            box-shadow: 0 10px 28px rgba(0,0,0,.16);
+        }
+        .project-visual {
+            min-height: 260px;
+            padding: 1.1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #e9ebf1 0%, #f8f8fa 100%);
+        }
+        .project-visual img {
+            display: block;
+            width: min(224px, 100%);
+            height: 224px;
+            padding: .45em;
+            box-sizing: border-box;
+            border: 6px solid #fff;
+            border-radius: 50%;
+            background: #fff;
+            object-fit: contain;
+            box-shadow: 0 5px 18px rgba(25,30,45,.15);
+        }
+        .project-image-placeholder {
+            min-height: 185px;
+            padding: 1em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .65em;
+            text-align: center;
+            color: rgba(255,255,255,.65);
+            background: #252a38;
+            border: 1px dashed rgba(255,255,255,.22);
+        }
+        .project-image-placeholder .icon { font-size: 1.8em; color: #e94663; }
+        .project-image-placeholder span:last-child { font-size: .75em; letter-spacing: .08em; text-transform: uppercase; }
+        .project-body {
+            padding: 1.55em 1.8em;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .project-body h3 { font-size: 1.05em; line-height: 1.45; margin: 0 0 .55em; }
+        .project-body p { color: rgba(255,255,255,.78); font-size: .88em; line-height: 1.75; margin: 0; }
+        .portfolio-note { margin: 2.7em auto 0; padding-top: 1.2em; border-top: 1px solid rgba(255,255,255,.13); color: rgba(255,255,255,.58); font-size: .76em; text-align: center; }
+        .portfolio-back { text-align: center; margin-top: 2em; }
+        @media screen and (max-width: 760px) {
+            .portfolio-hero { padding: 4em 1em 2.5em; }
+            .portfolio-hero .inner, .portfolio-content { width: calc(100% - 2em); }
+            .portfolio-content { padding: 2.5em 0 3em; }
+            .portfolio-section { margin-top: 2.3em; }
+            .project-grid { grid-template-columns: 1fr; gap: 1em; }
+            .project-card { grid-template-columns: 1fr; }
+            .project-visual { min-height: 205px; padding: 1em; }
+            .project-visual img { width: 178px; height: 178px; padding: .4em; border-width: 5px; }
+            .project-image-placeholder { min-height: 145px; padding: .7em; }
+            .project-image-placeholder .icon { font-size: 1.5em; }
+            .project-image-placeholder span:last-child { font-size: .65em; }
+            .project-body { padding: 1.2em 1.35em 1.4em; }
+            .project-body h3 { font-size: 1em; }
+            .project-body p { font-size: .84em; line-height: 1.7; }
+        }
+    </style>
+    <style>
+        /* Présentation des réalisations : les images sont affichées en entier,
+           dans des cadres rectangulaires cohérents, sans recadrage circulaire. */
+        .project-card {
+            grid-template-columns: minmax(270px, 36%) minmax(0, 1fr);
+            border-radius: 14px;
+            border-color: rgba(255,255,255,.12);
+        }
+        .project-visual {
+            min-height: 285px;
+            padding: 1.25em;
+            background: linear-gradient(145deg, #eef0f5 0%, #ffffff 100%);
+        }
+        .project-visual img {
+            width: 100%;
+            max-width: 100%;
+            height: 260px;
+            padding: .65em;
+            border: 0;
+            border-radius: 12px;
+            background: #fff;
+            object-fit: contain;
+            box-shadow: 0 5px 18px rgba(25,30,45,.12);
+        }
+        .project-body {
+            padding: 1.75em 2em;
+        }
+        .project-body h3 {
+            margin-bottom: .7em;
+        }
+        .project-body p {
+            line-height: 1.8;
+        }
+        @media screen and (max-width: 760px) {
+            .project-card { grid-template-columns: 1fr; }
+            .project-visual {
+                min-height: 225px;
+                padding: 1em;
+            }
+            .project-visual img {
+                width: 100%;
+                max-width: 420px;
+                height: 235px;
+                padding: .5em;
+                border-radius: 10px;
+            }
+            .project-body { padding: 1.3em 1.4em 1.5em; }
+        }
+    </style>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+    <section id="wrapper">
+        <header class="portfolio-hero">
+            <div class="inner">
+                <h2>Mon portfolio</h2>
+                <p>Quelques réalisations réalisées pendant mes études et mes expériences professionnelles.</p>
+            </div>
+        </header>
+
+        <main class="portfolio-content">
+            <section class="portfolio-section" id="excel">
+                <h2 class="major">Excel</h2>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-visual"><img src="images/portfolio/excel-questionnaire.png" alt="Tableau Excel de dépouillement d'un questionnaire" loading="lazy"></div>
+                        <div class="project-body"><h3>Dépouillement d'un questionnaire</h3><p>Dans le cadre d'une étude par questionnaire, j'ai utilisé Excel pour rassembler les réponses et les rendre plus faciles à exploiter. Le tableau présente, pour chaque question, les choix proposés et le nombre de répondants associés. J'ai organisé les données question par question et vérifié les totaux lorsque le nombre de réponses variait. Cette étape permet de disposer d'une base claire avant l'interprétation des résultats. Elle m'a permis de travailler sur la structuration d'un tableau, la lecture d'effectifs et l'exploitation de données d'enquête dans une démarche d'étude marketing.</p></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="portfolio-section" id="canva">
+                <h2 class="major">Canva</h2>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-visual"><img src="images/portfolio/canva-logo-cws.png" alt="Logo Covering Workshop Studio réalisé pour le projet CWS" loading="lazy"></div>
+                        <div class="project-body"><h3>Création du logo CWS</h3><p>Pour le projet Covering Workshop Studio (CWS), j'ai travaillé sur une identité visuelle destinée à représenter un atelier de personnalisation automobile au positionnement premium. Le logo associe les initiales CWS à une typographie épaisse et inclinée, un contour noir et un trait violet qui apporte du mouvement. La signature « Covering Workshop Studio » précise immédiatement l'activité. L'objectif est de créer un visuel reconnaissable, cohérent avec l'univers automobile et utilisable sur les supports de communication du projet. Cette réalisation m'a amené à réfléchir à la lisibilité, au choix des couleurs et à la cohérence d'une marque.</p></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="portfolio-section" id="gimp">
+                <h2 class="major">GIMP</h2>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-visual"><img src="images/portfolio/gimp-canette.png" alt="Visuel graphique d'une canette Tasty Crush" loading="lazy"></div>
+                        <div class="project-body"><h3>Visuel produit : Tasty Crush</h3><p>Ce visuel présente une proposition de design pour une canette de boisson nommée Tasty Crush. Le travail graphique repose sur une base argentée, un effet de gouttelettes qui évoque la fraîcheur, une typographie rouge et la mise en avant des mentions « Refreshing Taste », « No Calories » et « No Sugar ». L'enjeu est de donner une identité au produit et d'attirer le regard tout en conservant les informations essentielles visibles. Cette réalisation mobilise des notions de composition graphique, de contraste, de hiérarchie visuelle et de mise en valeur d'un produit.</p></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="portfolio-section" id="web">
+                <h2 class="major">Projet Web · HTML / CSS</h2>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-visual"><img src="images/portfolio/cybervitrine-web.png" alt="Capture d'écran de la cybervitrine personnelle" loading="lazy"></div>
+                        <div class="project-body"><h3>Création de ma cybervitrine</h3><p>Cette capture montre une partie de ma cybervitrine personnelle, développée en HTML et CSS. La page est organisée autour de trois éléments : ma présentation, mon parcours d'études et mon projet professionnel. J'ai structuré le contenu avec des titres et des blocs distincts, puis travaillé l'apparence grâce aux couleurs, aux alignements, aux espacements et à la mise en forme de ma photo. L'objectif est de présenter les informations de façon claire et professionnelle, avec une lecture agréable sur ordinateur comme sur téléphone. Ce projet m'a permis de comprendre le lien entre la structure HTML et la présentation CSS, tout en portant attention à l'expérience de navigation.</p></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="portfolio-section" id="sae">
+                <h2 class="major">Actions réalisées en SAE</h2>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-visual"><img src="images/portfolio/sae-ferrero.png" alt="Document de SAE : étude quantitative par questionnaire pour Ferrero Rocher" loading="lazy"></div>
+                        <div class="project-body"><h3>Étude quantitative – Ferrero Rocher</h3><p>Dans le cadre d'une SAE en marketing, j'ai travaillé sur une étude quantitative pour Ferrero Rocher. La mission présentée dans le document consiste à tester un concept produit à l'aide d'un questionnaire. Il faut construire des questions adaptées à l'objectif de l'étude, recueillir les réponses puis les organiser afin de faire ressortir les tendances et les réactions des répondants. Les résultats chiffrés permettent ensuite de synthétiser les avis recueillis et d'alimenter la réflexion marketing autour du produit. Ce travail m'a permis de mobiliser des compétences en étude de marché, rédaction de questionnaire, traitement de données et présentation de résultats.</p></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="portfolio-section" id="stages">
+                <h2 class="major">Stages</h2>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-visual"><img src="images/portfolio/stage-groupe-perret.png" alt="Logo du Groupe Perret" loading="lazy"></div>
+                        <div class="project-body"><h3>Groupe Perret</h3><p>Cette rubrique présente une expérience professionnelle associée au Groupe Perret. Le logo permet d'identifier la structure et de situer le contexte de cette expérience. La découverte d'une entreprise permet de mieux comprendre son environnement, son organisation, ses activités et le rôle des différentes équipes. Elle offre également l'occasion de faire le lien entre les notions abordées en BUT Techniques de commercialisation et la réalité du monde professionnel : communication, relation avec les clients, organisation du travail et coopération. Cette présentation constitue un point d'entrée pour mettre en valeur le contexte de l'expérience et les apprentissages qui en découlent.</p></div>
+                    </article>
+                </div>
+            </section>
+
+
+
+            <p class="portfolio-note">Une réalisation est présentée dans chaque catégorie.</p>
+            <div class="portfolio-back"><a href="index.html" class="button">Retour à l'accueil</a></div>
+        </main>
+    </section>
+
+
+</div>
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.scrollex.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
